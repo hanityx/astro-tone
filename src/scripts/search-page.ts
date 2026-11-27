@@ -66,7 +66,7 @@ async function initSearchPage() {
       showSubResults: true,
       translations: {
         placeholder: 'Search posts...',
-        zero_results: 'No results for [QUERY]',
+        zero_results: 'No results for [SEARCH_TERM]',
       },
     });
     el.setAttribute('aria-busy', 'false');
