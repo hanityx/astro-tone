@@ -54,7 +54,12 @@ export default defineConfig({
           rehypeAutolinkHeadings,
           {
             behavior: 'append',
-            properties: { ariaHidden: true, tabIndex: -1, class: 'heading-anchor' },
+            properties: {
+              ariaHidden: 'true',
+              tabIndex: -1,
+              class: 'heading-anchor',
+              dataPagefindIgnore: '',
+            },
             content: { type: 'text', value: '#' },
           },
         ],
