@@ -141,7 +141,7 @@ Tone builds to `dist/`. Most hosts only need:
 | ---------------- | --------------- |
 | Build command    | `npm run build` |
 | Output directory | `dist`          |
-| Node             | 22.12 or newer  |
+| Node             | 22.22 or newer  |
 
 Vercel, Netlify, and Cloudflare Pages all detect Astro automatically. Import the repository, accept the defaults, deploy.
 

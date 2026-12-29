@@ -12,7 +12,7 @@ Minimal Astro blog starter with quiet defaults.
 
 ## Features
 
-- Responsive Astro 6 static site
+- Responsive Astro 7 static site
 - Markdown and MDX posts in `src/content/posts`
 - Posts index with category filters and inline list search
 - `/search` route powered by Pagefind
@@ -51,7 +51,7 @@ Lighthouse against the preview URL.
 
 ## Quick Start
 
-Requires Node.js 22.12.0 or newer.
+Requires Node.js 22.22.0 or newer.
 
 Create with the Astro CLI:
 
