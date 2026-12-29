@@ -61,7 +61,7 @@
 
 .btn-primary {
   background-color: var(--color-blue);
-  color: #fff;
+  color: var(--bg-primary);
 }
 
 .btn-secondary {
