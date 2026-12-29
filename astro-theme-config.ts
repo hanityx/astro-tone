@@ -3,6 +3,12 @@ type NavItem = {
   href: string;
 };
 
+type CareerItem = {
+  period: string;
+  title: string;
+  description: string;
+};
+
 /**
  * astro-theme-config.ts
  *
@@ -117,12 +123,12 @@ const config = {
         description:
           'Keeping a public archive of notes, examples, and references worth returning to.',
       },
-    ],
+    ] as CareerItem[],
     interests: [
       'Interface systems that stay quiet until needed',
       'Writing as a way to keep product judgment visible',
       'Tools and habits that make long work easier to resume',
-    ],
+    ] as string[],
     interestsLabel: 'Interests',
     interestsHeading: 'What the work keeps returning to',
   },
