@@ -16,29 +16,35 @@ The core colors, spacing steps, and type scale live there. Components and pages 
 
 ## Change the accent color
 
-Find `--color-blue` near the top. There are three copies:
+Find `--color-accent` in the color section. It is set in three places:
 
 1. Light mode under `:root`
 2. Dark mode inside the `prefers-color-scheme: dark` media query
 3. Forced dark via `[data-theme='dark']`
 
-Edit all three. The starter uses the same variable name across modes so components do not need to know which mode they are in.
+Edit all three. `--color-blue`, which most component styles read, is an alias of `--color-accent` and follows it. The starter uses the same variable name across modes so components do not need to know which mode they are in.
 
 ```css
 :root {
-  --color-blue: #197ca8; /* light mode */
+  --color-accent: #197ca8; /* light mode */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-accent: #74c7dc; /* dark mode, from the system */
+  }
 }
 
 [data-theme='dark'] {
-  --color-blue: #74c7dc; /* dark mode */
+  --color-accent: #74c7dc; /* dark mode, from the toggle */
 }
 ```
 
-Rule of thumb: a darker shade for light mode (passes contrast on white) and a lighter shade for dark mode (passes contrast on near-black). The starter's pair is a good starting point; push the hue without changing that contrast relationship.
+Rule of thumb: a darker shade for light mode (passes contrast on white) and a lighter shade for dark mode (passes contrast on near-black). The starter's pair is a good starting point; push the hue without changing that contrast relationship. The `--fill-*` tokens are fixed tints of the same blue, so update them too if you move to a different hue.
 
-## Scroll dark turns on here
+## Turn on scroll dark
 
-Scroll dark is off by default. This sample turns it on only for the demo. Add `focusEffect: 'scroll-dark'` to any post frontmatter to enable it for that post.
+Scroll dark is off by default. This sample turns it on only for the demo; the page goes dark about 20% into the article. Add `focusEffect: 'scroll-dark'` to any post frontmatter to enable it for that post.
 
 ```yaml
 ---
@@ -65,18 +71,18 @@ Components reference `var(--space-4)`, not raw `1rem`. Doubling `--space-4` woul
 Common edits:
 
 - Tighter prose: lower `--space-6` and `--space-8`.
-- Roomier headings: raise `--space-10` and `--space-12`.
+- Roomier headings: raise `--space-8` (`h3`) and `--space-12` (`h2`).
 
 ## Change the type scale
 
 Tone follows a quiet type scale at 16px base:
 
 ```css
---text-large-title: 2.125rem; /* page hero */
---text-title-1: 1.75rem; /* featured */
+--text-large-title: 2.125rem; /* base h1 */
+--text-title-1: 1.75rem; /* search and 404 titles */
 --text-title-2: 1.375rem; /* section heading */
---text-headline: 1.0625rem; /* list titles */
---text-body: 1.0625rem; /* body */
+--text-headline: 1.0625rem; /* header logo, h4 */
+--text-body: 1.125rem; /* page base */
 --text-callout: 1rem; /* descriptions */
 --text-footnote: 0.8125rem; /* dates, captions */
 ```
@@ -89,7 +95,7 @@ For a more compact theme, scale every step down by ~10%:
 --text-title-2: 1.25rem;
 ```
 
-Post title sizes use `clamp()` directly in `src/styles/layouts/post.css`. Edit there if you want a different scaling curve at wide widths.
+Some sizes sit outside the scale. Post titles use fixed `rem` values in `src/styles/layouts/post.css`, with smaller steps at 900px and 600px. Post body text uses its own `clamp()` in `src/styles/prose.css`. The home, posts, and about page titles use `clamp()` in `src/styles/pages/`.
 
 ## Verify in dark mode
 
