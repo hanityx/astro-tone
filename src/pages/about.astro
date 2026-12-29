@@ -115,31 +115,37 @@ const profileLinks = [
       </div>
     </section>
 
-    <section class="about-section" aria-label={careerLabel}>
-      <p class="section-label">{careerLabel}</p>
-      <div class="career-list">
-        {
-          careerItems.map((item) => (
-            <article class="career-item">
-              <time>{item.period}</time>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
+    {
+      careerItems.length > 0 && (
+        <section class="about-section" aria-label={careerLabel}>
+          <p class="section-label">{careerLabel}</p>
+          <div class="career-list">
+            {careerItems.map((item) => (
+              <article class="career-item">
+                <time>{item.period}</time>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
-    <section class="about-section" aria-labelledby="about-focus">
-      <p class="section-label">{interestsLabel}</p>
-      <div>
-        <h2 id="about-focus" class="section-heading">{interestsHeading}</h2>
-        <ul class="focus-list">
-          {focusItems.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
-    </section>
+    {
+      focusItems.length > 0 && (
+        <section class="about-section" aria-labelledby="about-focus">
+          <p class="section-label">{interestsLabel}</p>
+          <div>
+            <h2 id="about-focus" class="section-heading">{interestsHeading}</h2>
+            <ul class="focus-list">
+              {focusItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </section>
+      )
+    }
   </main>
 </BaseLayout>

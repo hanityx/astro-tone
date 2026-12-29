@@ -14,7 +14,7 @@ export function initReadingRail() {
 
   rail = mountTocRail({
     content: prose,
-    headings: '#prose-content h2[id], #prose-content h3[id]',
+    headings: '#prose-content h2[id]:not(.sr-only), #prose-content h3[id]',
     title: false,
     ariaLabel: 'Post outline',
     progressMode: 'content',

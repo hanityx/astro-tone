@@ -23,13 +23,8 @@ function initScrollDark(prose: HTMLElement) {
   const enterAt = 0.2;
   const exitAt = 0.13;
   const navOffset = 52;
-  const triggerEnterViewportRatio = 0.5;
-  const triggerExitViewportRatio = 0.42;
-  const triggerHeading = prose.querySelector<HTMLElement>('#scroll-dark-turns-on-here');
   let articleTop = 0;
   let proseHeight = 1;
-  let triggerTop = 0;
-  let triggerBottom = 0;
   let scrollFrame = 0;
   const hasUserChangedTheme = () => {
     if (userThemeOverride) return true;
@@ -68,11 +63,6 @@ function initScrollDark(prose: HTMLElement) {
   function measure() {
     articleTop = prose.getBoundingClientRect().top + window.scrollY;
     proseHeight = Math.max(prose.scrollHeight, 1);
-    if (triggerHeading) {
-      const triggerRect = triggerHeading.getBoundingClientRect();
-      triggerTop = triggerRect.top + window.scrollY;
-      triggerBottom = triggerTop + triggerHeading.offsetHeight;
-    }
   }
 
   function update() {
@@ -83,16 +73,12 @@ function initScrollDark(prose: HTMLElement) {
     }
 
     const readerTop = window.scrollY + navOffset;
-    const triggerEnterLine = window.scrollY + window.innerHeight * triggerEnterViewportRatio;
-    const triggerExitLine = window.scrollY + window.innerHeight * triggerExitViewportRatio;
     const pct = Math.min(Math.max((readerTop - articleTop) / proseHeight, 0), 1);
-    const shouldEnter = triggerHeading ? triggerEnterLine >= triggerBottom : pct >= enterAt;
-    const shouldExit = triggerHeading ? triggerExitLine <= triggerTop : pct <= exitAt;
 
-    if (shouldEnter && root.getAttribute('data-theme') !== 'dark') {
+    if (pct >= enterAt && root.getAttribute('data-theme') !== 'dark') {
       darkActive = true;
       setThemeFromEffect('dark');
-    } else if (shouldExit && darkActive) {
+    } else if (pct <= exitAt && darkActive) {
       darkActive = false;
       restoreTheme();
     }

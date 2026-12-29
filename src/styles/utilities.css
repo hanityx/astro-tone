@@ -19,7 +19,6 @@
 .glass {
   background-color: rgba(255, 255, 255, 0.72);
   backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 [data-theme='dark'] .glass {
@@ -61,7 +60,7 @@
 
 .btn-primary {
   background-color: var(--color-blue);
-  color: #fff;
+  color: var(--bg-primary);
 }
 
 .btn-secondary {

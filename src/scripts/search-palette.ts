@@ -53,6 +53,11 @@ function escapeHtml(value: string) {
   });
 }
 
+// Safari reports the Enter that commits IME text as keyCode 229 with isComposing already false.
+function isComposing(event: KeyboardEvent) {
+  return event.isComposing || (event as { keyCode?: number }).keyCode === 229;
+}
+
 export function mountSearchPalette(root: ParentNode = document) {
   const dialog = root.querySelector('[data-search-palette]');
   if (!(dialog instanceof HTMLDialogElement)) return;
@@ -62,6 +67,7 @@ export function mountSearchPalette(root: ParentNode = document) {
   const input = dialog.querySelector('[data-search-palette-input]');
   const results = dialog.querySelector('[data-search-palette-results]');
   const closeButton = dialog.querySelector('[data-search-palette-close]');
+  const fullSearch = dialog.querySelector<HTMLAnchorElement>('[data-search-palette-full]');
   if (!(input instanceof HTMLInputElement) || !(results instanceof HTMLElement)) return;
 
   const items = getItems();
@@ -74,8 +80,27 @@ export function mountSearchPalette(root: ParentNode = document) {
     });
   };
 
+  const moveActiveItem = (step: number) => {
+    activeIndex = Math.max(Math.min(activeIndex + step, renderedItems.length - 1), 0);
+    syncActiveItem();
+    results.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
+    // Enter opens the highlighted row from the input, so bring focus back there.
+    input.focus();
+  };
+
+  const activateFromEvent = (event: Event) => {
+    const item = (event.target as HTMLElement).closest<HTMLElement>('[data-search-palette-item]');
+    if (!item) return;
+    activeIndex = Number(item.dataset.index || 0);
+    syncActiveItem();
+  };
+
   const render = () => {
     const query = normalize(input.value);
+    if (fullSearch) {
+      fullSearch.search = query ? new URLSearchParams({ q: input.value.trim() }).toString() : '';
+    }
+
     renderedItems = items
       .map((item) => ({ item, score: scoreItem(item, query) }))
       .filter(({ score }) => score > 0)
@@ -128,6 +153,8 @@ export function mountSearchPalette(root: ParentNode = document) {
   };
 
   document.addEventListener('keydown', (event) => {
+    if (isComposing(event)) return;
+
     const target = event.target;
     const isEditable =
       target instanceof HTMLElement &&
@@ -142,19 +169,17 @@ export function mountSearchPalette(root: ParentNode = document) {
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      activeIndex = Math.min(activeIndex + 1, renderedItems.length - 1);
-      render();
+      moveActiveItem(1);
       return;
     }
 
     if (event.key === 'ArrowUp') {
       event.preventDefault();
-      activeIndex = Math.max(activeIndex - 1, 0);
-      render();
+      moveActiveItem(-1);
       return;
     }
 
-    if (event.key === 'Enter' && renderedItems[activeIndex]) {
+    if (event.key === 'Enter' && target === input && renderedItems[activeIndex]) {
       event.preventDefault();
       window.location.href = renderedItems[activeIndex].href;
     }
@@ -169,12 +194,8 @@ export function mountSearchPalette(root: ParentNode = document) {
     close();
   });
 
-  results.addEventListener('mouseover', (event) => {
-    const item = (event.target as HTMLElement).closest<HTMLElement>('[data-search-palette-item]');
-    if (!item) return;
-    activeIndex = Number(item.dataset.index || 0);
-    syncActiveItem();
-  });
+  results.addEventListener('mouseover', activateFromEvent);
+  results.addEventListener('focusin', activateFromEvent);
 
   dialog.addEventListener('cancel', () => {
     close();

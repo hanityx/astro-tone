@@ -11,7 +11,6 @@
 .lightbox::backdrop {
   background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .lightbox[open] {
@@ -46,7 +45,6 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: white;
   display: flex;

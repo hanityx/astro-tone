@@ -10,7 +10,7 @@
   z-index: 9999;
   padding: var(--space-2) var(--space-5);
   background: var(--color-blue);
-  color: #fff;
+  color: var(--bg-primary);
   font-size: var(--text-footnote);
   font-weight: 600;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -20,7 +20,7 @@
 }
 
 .skip-link:focus {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-blue);
   outline-offset: 2px;
   transform: translateY(0);
 }
