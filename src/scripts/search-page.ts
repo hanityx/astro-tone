@@ -11,7 +11,7 @@ type PagefindUIOptions = {
 
 declare global {
   interface Window {
-    PagefindUI?: new (options: PagefindUIOptions) => unknown;
+    PagefindUI?: new (options: PagefindUIOptions) => { triggerSearch: (term: string) => void };
   }
 }
 
@@ -61,7 +61,7 @@ async function initSearchPage() {
     await loadPagefindUi();
     if (!window.PagefindUI) throw new Error('Pagefind UI failed to load');
     el.replaceChildren();
-    new window.PagefindUI({
+    const ui = new window.PagefindUI({
       element: '#search',
       showSubResults: true,
       translations: {
@@ -69,6 +69,8 @@ async function initSearchPage() {
         zero_results: 'No results for [SEARCH_TERM]',
       },
     });
+    const query = new URLSearchParams(window.location.search).get('q')?.trim();
+    if (query) ui.triggerSearch(query);
     el.setAttribute('aria-busy', 'false');
   } catch {
     el.setAttribute('aria-busy', 'false');

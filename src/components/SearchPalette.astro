@@ -37,6 +37,10 @@ const items = posts.map((post) => ({
     </div>
 
     <div class="search-palette-results" data-search-palette-results></div>
+
+    <a class="search-palette-full" href={withBase('/search/')} data-search-palette-full>
+      Search full text →
+    </a>
   </div>
 </dialog>
 
@@ -72,6 +76,9 @@ const items = posts.map((post) => ({
 }
 
 .search-palette-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 3rem);
   border: 1px solid color-mix(in srgb, var(--separator) 70%, transparent);
   border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
@@ -161,6 +168,7 @@ const items = posts.map((post) => ({
   display: grid;
   gap: 1px;
   padding: var(--space-2);
+  overflow-y: auto;
 }
 
 .search-palette-results :global(.search-palette-item) {
@@ -216,6 +224,25 @@ const items = posts.map((post) => ({
   color: var(--label-tertiary);
   font-size: var(--text-footnote);
   text-align: center;
+}
+
+.search-palette-full {
+  display: block;
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--separator);
+  color: var(--label-tertiary);
+  font-size: var(--text-footnote);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.search-palette-full:hover,
+.search-palette-full:focus-visible {
+  color: var(--label-primary);
+  opacity: 1;
+}
+
+.search-palette-full:focus-visible {
+  outline-offset: calc(-1 * var(--space-2));
 }
 
 @media (max-width: 600px) {
