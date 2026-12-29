@@ -3,7 +3,7 @@ title: 'Set Up Astro Tone in Ten Minutes'
 description: 'Clone, edit one config file, write one real post, deploy. The shortest path through the starter.'
 pubDate: '2026-04-15'
 category: 'Getting Started'
-heroImage: '../../assets/tone-sample-ai-water.jpg'
+heroImage: '../../assets/tone-sample-water.jpg'
 homeFeatured: true
 ---
 
@@ -141,7 +141,7 @@ Tone builds to `dist/`. Most hosts only need:
 | ---------------- | --------------- |
 | Build command    | `npm run build` |
 | Output directory | `dist`          |
-| Node             | 22.12 or newer  |
+| Node             | 22.22 or newer  |
 
 Vercel, Netlify, and Cloudflare Pages all detect Astro automatically. Import the repository, accept the defaults, deploy.
 

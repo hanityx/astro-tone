@@ -39,17 +39,9 @@ const config = {
   ] as NavItem[],
 
   content: {
-    categoryOrder: [
-      'Design',
-      'Getting Started',
-      'Markdown',
-      'Open Source',
-      'Systems',
-      'Notes',
-      'Research',
-      'Performance',
-      'MDX',
-    ],
+    // Categories shown in the /posts filter row, in this order.
+    // Add your own as you write; unknown categories sort after these.
+    categoryOrder: ['Design', 'Getting Started', 'Markdown', 'Notes', 'MDX'],
   },
 
   behavior: {
@@ -83,12 +75,15 @@ const config = {
   },
 
   social: {
-    website: 'https://hanityx.github.io/astro-tone/', // e.g. 'https://your-site.com'
+    // Replace these with your own links before publishing.
+    website: '', // e.g. 'https://your-site.com'
     email: '', // e.g. 'hello@your-site.com'
     linkedin: '', // e.g. 'https://www.linkedin.com/in/yourhandle'
     github: 'https://github.com/hanityx/astro-tone', // e.g. 'https://github.com/yourhandle'
   },
 
+  // Sample bio for the About layout. "Alex Morgan" is a fictional placeholder
+  // so the demo page has realistic content — replace it all before publishing.
   about: {
     /** Profile image URL. Leave empty to use the text-only About layout. */
     profileImage: '',
